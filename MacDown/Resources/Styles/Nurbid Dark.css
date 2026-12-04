@@ -1,3 +1,16 @@
+/*
+ * Nurbid Dark — MacDown HTML preview stylesheet
+ *
+ * Author: Nurbid — https://github.com/Nurbid · https://nurbid.com
+ *
+ * Derived from MacDown's bundled GitHub2.css (Markdown preview CSS extracted
+ * from Mou, courtesy of Chen Luo). Retains GitHub2 typography/structure with
+ * a dark palette aimed at WCAG AA contrast, 16px body padding, fluid width
+ * (no fixed 854px column), and table/code wrapping so wide cells stay in view.
+ *
+ * Companion stylesheet: Nurbid.css
+ */
+
 body {
   font-family: Helvetica, arial, sans-serif;
   font-size: 14px;
@@ -160,28 +173,45 @@ table {
   table-layout: fixed; }
   table tr {
     border-top: 1px solid #30363d;
-    background-color: #0d1117;
+    background-color: #161b22; /* slightly above page #0d1117 */
     margin: 0;
     padding: 0; }
     table tr:nth-child(2n) {
-      background-color: #161b22; }
+      background-color: #1c2128; /* second zebra step, still above page */ }
     table tr th {
       font-weight: bold;
       border: 1px solid #30363d;
       margin: 0;
       padding: 6px 13px;
       overflow-wrap: anywhere;
-      word-wrap: break-word; }
+      word-wrap: break-word;
+      word-break: break-word;
+      background-color: #21262d; /* header lift above zebra rows */ }
     table tr td {
       border: 1px solid #30363d;
       margin: 0;
       padding: 6px 13px;
       overflow-wrap: anywhere;
-      word-wrap: break-word; }
+      word-wrap: break-word;
+      word-break: break-word; }
     table tr th :first-child, table tr td :first-child {
       margin-top: 0; }
     table tr th :last-child, table tr td :last-child {
       margin-bottom: 0; }
+    /* Plain text in cells: avoid chip borders that split awkwardly on wrap. */
+    table code, table tt {
+      margin: 0;
+      padding: 0;
+      white-space: normal;
+      border: none;
+      background: transparent;
+      color: #c9d1d9;
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.9em;
+      border-radius: 0;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%; }
 
 img {
   max-width: 100%; }
