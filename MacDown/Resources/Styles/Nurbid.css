@@ -337,6 +337,7 @@ kbd {
 
 * {
 	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
   box-sizing: border-box;
 }
 @media print {
