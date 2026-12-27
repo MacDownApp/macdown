@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root {
+    color-scheme: light dark;
+    --text: #23272f;
+    --secondary: #616975;
+    --border: #d8dee5;
+    --surface: #f3f5f7;
+    --link: #0969da;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --text: #e6e9ed;
+        --secondary: #abb4c0;
+        --border: #454c56;
+        --surface: #2b313a;
+        --link: #80baff;
+    }
+}
+body {
+    margin: auto;
+    max-width: 48rem;
+    padding: clamp(1rem, 5vw, 3rem);
+    color: var(--text);
+    font: 16px/1.6 -apple-system, sans-serif;
+    overflow-wrap: anywhere;
+}
+body > :first-child { margin-top: 0; }
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; margin: 1.5em 0 .5em; }
+h1, h2 { padding-bottom: .25em; border-bottom: 1px solid var(--border); }
+ul, ol { padding-left: 1.6em; }
+hr { border: 0; border-top: 1px solid var(--border); }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 4px solid var(--border); }
+blockquote, .image { color: var(--secondary); }
+.link, a { color: var(--link); }
+.toc { margin: 1.25em 0; padding: .8em 1em; background: var(--surface); border-radius: .5em; }
+.toc ul { list-style: none; margin: 0; padding: 0; }
+.toc ul ul { margin-left: .4em; padding-left: 1em; border-left: 1px solid var(--border); }
+.toc a { display: inline-block; padding: .1em 0; text-decoration: none; }
+.toc > ul > li > a { font-weight: 600; }
+.toc a:hover, .toc a:focus { text-decoration: underline; }
+:target { scroll-margin-top: 1rem; }
+code, pre { background: var(--surface); border-radius: .35em; }
+code { font: .88em/1.5 ui-monospace, Menlo, monospace; padding: .15em .35em; }
+pre { overflow-x: auto; padding: 1em; }
+pre code { padding: 0; }
+table { display: block; overflow-x: auto; border-collapse: collapse; }
+th, td { border: 1px solid var(--border); padding: .4em .8em; }
+th, tr:nth-child(even) { background: var(--surface); }
+</style>
+</head>
+<body>{{body}}</body>
+</html>

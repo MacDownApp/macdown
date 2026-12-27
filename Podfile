@@ -22,6 +22,12 @@ end
 
 target "MacDownTests" do
   pod 'PAPreferences', '~> 0.4'
+  pod 'hoedown', '~> 3.0.7', :inhibit_warnings => false
+end
+
+target "MacDownQuickLook" do
+  platform :osx, '12.0'
+  pod 'hoedown', '~> 3.0.7', :inhibit_warnings => false
 end
 
 target "macdown-cmd" do
