@@ -15,6 +15,22 @@ Visit the [project site](http://macdown.uranusjr.com/) for more information, or 
 
     brew install --cask macdown
 
+## Finder Quick Look
+
+On macOS 12 or later, open a build of MacDown that includes the Quick Look
+extension once. In Finder, select a `.md` or `.markdown` file and press Space.
+If Finder still shows plain text, check that MacDown is enabled in the Quick
+Look extensions section of System Settings.
+
+Put `[toc]` in its own paragraph to generate a linked table of contents from
+headings at levels 1 through 6. The marker is case-insensitive. Quick Look
+leaves inline mentions and code samples unchanged.
+
+The extension renders UTF-8 Markdown files up to 4 MiB with Hoedown. It uses
+a built-in light or dark theme and works offline. Images are represented by
+their descriptions, external links are displayed as text, and embedded HTML is escaped.
+Script-based features such as Mermaid and MathJax are unavailable in Quick Look.
+
 ## Screenshot
 
 ![screenshot](assets/screenshot.png)
@@ -49,7 +65,7 @@ The following editor themes and CSS files are extracted from [Mou](http://mouapp
 
 If you wish to build MacDown yourself, you will need the following components/tools:
 
-* OS X SDK (10.14 or later)
+* Xcode with the macOS 12 SDK or later for the bundled Quick Look extension
 * Git
 * [Bundler](http://bundler.io)
 
@@ -61,8 +77,6 @@ If you wish to build MacDown yourself, you will need the following components/to
 >
 > and report back.
 
-An appropriate SDK should be bundled with Xcode 5 or later versions.
-
 ### Environment Setup
 
 After cloning the repository, run the following commands inside the repository root (directory containing this `README.md` file):
@@ -73,6 +87,17 @@ After cloning the repository, run the following commands inside the repository r
     make -C Dependency/peg-markdown-highlight
 
 and open `MacDown.xcworkspace` in Xcode. The first command initialises the dependency submodule(s) used in MacDown; the second one installs dependencies managed by CocoaPods.
+
+The project keeps the editor's OS X 10.8 deployment target. For Xcode versions
+that require macOS 12 or later, override the target for the local build.
+The command below builds for Intel because the locked version of Sparkle is
+Intel-only. Running this build on Apple silicon requires Rosetta.
+
+    xcodebuild -workspace MacDown.xcworkspace -scheme MacDown -configuration Debug \
+        -destination 'platform=macOS,arch=x86_64' MACOSX_DEPLOYMENT_TARGET=12.0 ARCHS=x86_64 build
+
+Replace `build` with `test` to run the test suite. The deployment override
+applies to every target in that build, including the editor.
 
 Refer to the official guides of Git and CocoaPods if you need more instructions. If you run into build issues later on, try running the following commands to update dependencies:
 
